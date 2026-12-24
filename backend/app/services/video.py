@@ -212,7 +212,10 @@ class VideoService:
         
         ydl_opts = {
             'format': format_selector,
-            'outtmpl': str(download_path / '%(title)s.%(ext)s'),
+            # Linux limits filenames to 255 bytes. Facebook titles can contain the whole
+            # caption, so cap the title by bytes (emoji take 4+ bytes each). The cap is
+            # low because yt-dlp may swap 1-byte characters like "?" for 3-byte ones.
+            'outtmpl': str(download_path / '%(title).75B.%(ext)s'),
             'noplaylist': True,
             'quiet': False,  # Show output for debugging
             'no_warnings': False,
