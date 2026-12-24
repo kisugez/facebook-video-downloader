@@ -19,6 +19,8 @@ class Settings(BaseSettings):
         "http://localhost:8000",
         "https://facebook-video-downloader-navy.vercel.app",
         "https://f-down.vercel.app",
+        "https://fb-downloader.app",
+        "https://www.fb-downloader.app",
         # Also allow preview deployments
         "https://*.vercel.app",
     ]
